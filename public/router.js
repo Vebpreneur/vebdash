@@ -294,7 +294,7 @@ function updateThemeColorForRoute(route) {
     setThemeColor(route.thirdPartyModule.accent, route.thirdPartyModule.accent);
     return;
   }
-  setThemeColor('#F5F7FA', '#0C0D10');
+  setThemeColor('#F5F7FA', getCSSToken('--color-bg') || '#000000');
 }
 
 // --------------------------------------------------------

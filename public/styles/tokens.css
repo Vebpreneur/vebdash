@@ -3081,3 +3081,12 @@
   :root[data-theme="dark"] { --_family-overview: var(--color-accent); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --_family-overview: var(--color-accent); } }
 }
+
+/* Obsidian Black: neutral surfaces only; semantic and module colors remain unchanged. */
+@media screen {
+:root[data-theme="dark"]:is([data-vebdash-palette="obsidian"],:not([data-vebdash-palette])) {--_neutral-50:#030303;--_neutral-100:#000000;--_neutral-150:#0A0A0A;--_neutral-200:#141414;--_neutral-250:#1C1C1C;--_neutral-300:#292929;--_neutral-400:#666666;--_neutral-500:#929292;--_neutral-600:#AFAFAF;--_neutral-700:#D0D0D0;--_neutral-800:#E5E5E5;--_neutral-900:#EDEDED;--_neutral-950:#FAFAFA;--_color-text-tertiary:#A0A0A0;--_color-surface:#0A0A0A;--_color-surface-3:#141414;--_color-surface-work:#0A0A0A;--_color-surface-raised:#171717;--_color-surface-elevated:#141414;--_color-surface-hover:#171717;--_color-surface-elevated-hover:#202020;--color-border:#292929;--color-border-subtle:#232323;--color-border-strong:#555555;--color-border-control:#626262;--_color-field-bg:#101010;--_color-surface-glass:rgba(10,10,10,.94);--_glass-bg-card-hover:rgba(23,23,23,.96);--_sidebar-bg:#0A0A0A;--_glass-bg-elevated:#101010;--_glass-bg-capsule:rgba(15,15,15,.9);--_brand-field-opacity:.12;}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]):is([data-vebdash-palette="obsidian"],:not([data-vebdash-palette])) {--_neutral-50:#030303;--_neutral-100:#000000;--_neutral-150:#0A0A0A;--_neutral-200:#141414;--_neutral-250:#1C1C1C;--_neutral-300:#292929;--_neutral-400:#666666;--_neutral-500:#929292;--_neutral-600:#AFAFAF;--_neutral-700:#D0D0D0;--_neutral-800:#E5E5E5;--_neutral-900:#EDEDED;--_neutral-950:#FAFAFA;--_color-text-tertiary:#A0A0A0;--_color-surface:#0A0A0A;--_color-surface-3:#141414;--_color-surface-work:#0A0A0A;--_color-surface-raised:#171717;--_color-surface-elevated:#141414;--_color-surface-hover:#171717;--_color-surface-elevated-hover:#202020;--color-border:#292929;--color-border-subtle:#232323;--color-border-strong:#555555;--color-border-control:#626262;--_color-field-bg:#101010;--_color-surface-glass:rgba(10,10,10,.94);--_glass-bg-card-hover:rgba(23,23,23,.96);--_sidebar-bg:#0A0A0A;--_glass-bg-elevated:#101010;--_glass-bg-capsule:rgba(15,15,15,.9);--_brand-field-opacity:.12;}
+}
+}
+@media (prefers-contrast:more) { :root { --color-border-control:var(--color-text-secondary); } }
