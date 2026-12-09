@@ -8534,3 +8534,7 @@ button.today-cockpit__more--link {
 .widget:not(.widget--error) { box-shadow:var(--shadow-xs); }
 
 @media screen { :root[data-vebdash-palette="onyx"] .widget:not(.widget--error), :root[data-vebdash-palette="onyx"] .today-cockpit {border-radius:10px;box-shadow:none;outline:1px solid var(--color-border-subtle);outline-offset:-1px;} }
+
+/* Onyx refinement: scoped component polish, no layout changes. */
+@media screen { :root[data-vebdash-palette="onyx"][data-theme="dark"] .widget:not(.widget--error) {background:var(--color-surface);border:1px solid var(--color-border-subtle);border-radius:12px;box-shadow:none;} :root[data-vebdash-palette="onyx"][data-theme="dark"] .widget__title {letter-spacing:-.015em;font-weight:600;} :root[data-vebdash-palette="onyx"][data-theme="dark"] .widget__empty {color:var(--color-text-secondary);} :root[data-vebdash-palette="onyx"][data-theme="dark"] .widget__link {color:var(--color-text-secondary);} }
+@media screen and (prefers-color-scheme:dark) { :root[data-vebdash-palette="onyx"]:not([data-theme]) .widget:not(.widget--error) {background:var(--color-surface);border:1px solid var(--color-border-subtle);border-radius:12px;box-shadow:none;} :root[data-vebdash-palette="onyx"]:not([data-theme]) .widget__title {letter-spacing:-.015em;font-weight:600;} :root[data-vebdash-palette="onyx"]:not([data-theme]) .widget__empty {color:var(--color-text-secondary);} :root[data-vebdash-palette="onyx"]:not([data-theme]) .widget__link {color:var(--color-text-secondary);} }
