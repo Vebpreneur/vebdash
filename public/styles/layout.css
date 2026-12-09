@@ -12617,3 +12617,15 @@ p.field-hint--warn svg {
 :root[data-vebdash-palette="onyx"] .nav-sidebar .nav-item__label {font-weight:500;}
 :root[data-vebdash-palette="onyx"] .nav-sidebar__logomark {outline:1px solid var(--color-border);border-radius:8px;}
 }
+
+/* Onyx refinement: crisp chrome, no change to widths or interaction targets. */
+@media screen {
+:root[data-vebdash-palette="onyx"] .nav-sidebar {border-radius:12px;border-color:var(--color-border-subtle);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;}
+:root[data-vebdash-palette="onyx"] .nav-sidebar__indicator {border-radius:6px;background:var(--color-surface-raised);border-color:transparent;}
+:root[data-vebdash-palette="onyx"] .nav-sidebar .nav-item__label {font-size:var(--text-sm);}
+:root[data-vebdash-palette="onyx"] .nav-sidebar__logomark {outline:none;}
+:root[data-vebdash-palette="onyx"] .btn--secondary {background:var(--color-surface);border-color:var(--color-border);}
+:root[data-vebdash-palette="onyx"] .form-input:focus {box-shadow:0 0 0 1px var(--color-accent);}
+:root[data-vebdash-palette="onyx"] .page-toolbar__title {letter-spacing:-.03em;}
+}
+@media (forced-colors:active) { :root[data-vebdash-palette="onyx"] .form-input:focus {outline:2px solid Highlight;} }

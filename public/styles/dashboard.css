@@ -8532,3 +8532,5 @@ button.today-cockpit__more--link {
 
 /* Round 3: visual consistency without changing grid placement or sizing. */
 .widget:not(.widget--error) { box-shadow:var(--shadow-xs); }
+
+@media screen { :root[data-vebdash-palette="onyx"] .widget:not(.widget--error), :root[data-vebdash-palette="onyx"] .today-cockpit {border-radius:10px;box-shadow:none;outline:1px solid var(--color-border-subtle);outline-offset:-1px;} }

@@ -2633,3 +2633,5 @@ textarea.task-comment__input::placeholder {
 } /* @layer legacy */
 
 @media screen { :root[data-vebdash-palette="onyx"] .kanban-col {background:var(--color-surface);outline:1px solid var(--color-border-subtle);outline-offset:-1px;} :root[data-vebdash-palette="onyx"] .kanban-card {background:var(--color-surface-raised);outline:1px solid var(--color-border-subtle);box-shadow:none;} :root[data-vebdash-palette="onyx"] .kanban-col__empty {color:var(--color-text-secondary);} }
+
+@media screen { :root[data-vebdash-palette="onyx"] .kanban-col {border-radius:10px;} :root[data-vebdash-palette="onyx"] .kanban-card {border-radius:8px;} :root[data-vebdash-palette="onyx"] .kanban-col__header {border-bottom-width:1px;} }
