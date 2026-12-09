@@ -9900,7 +9900,7 @@ textarea::placeholder {
 
 .brand-mark__circles {
   fill: var(--brand-mark-ink);
-  fill-opacity: 0.82;
+  fill-opacity: 1;
 }
 
 /* --------------------------------------------------------

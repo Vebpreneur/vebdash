@@ -24,10 +24,8 @@ mkdirSync(ICONS_DIR, { recursive: true });
  * Überlappungen verdichten sich zu helleren Linsen -> weicher Blend.
  * Liegen innerhalb der maskable-Safe-Zone (Ø 80 %).
  */
-const CIRCLES = `<g fill="#fff" fill-opacity="0.82">
-    <circle cx="64" cy="72" r="27"/>
-    <circle cx="100" cy="78" r="25"/>
-    <circle cx="80" cy="106" r="24"/>
+const CIRCLES = `<g fill="#fff" fill-opacity="1">
+    <path d="M37 48H57L80 96L103 48H123L90 116H70Z"/><rect x="69" y="37" width="22" height="12" rx="4"/>
   </g>`;
 
 /** Gemeinsame Gradient-Defs: Marken-Violett + dezenter Top-Sheen (Glas-Charakter) */
@@ -85,11 +83,9 @@ function createFaviconSvg() {
  * @param {number} size
  */
 function createBadgeSvg(size) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="28.5 35 105 105" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="25 25 110 110" fill="none">
   <g fill="#fff">
-    <circle cx="64" cy="72" r="27"/>
-    <circle cx="100" cy="78" r="25"/>
-    <circle cx="80" cy="106" r="24"/>
+    <path d="M37 48H57L80 96L103 48H123L90 116H70Z"/><rect x="69" y="37" width="22" height="12" rx="4"/>
   </g>
 </svg>`;
 }
