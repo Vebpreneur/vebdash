@@ -2510,7 +2510,7 @@
     /* Und seine Kante (R23, G6-1): 3,16:1 gegen die Bahn. Als Hex = --color-border-control. */
     --_seg-active-ring:    #818C9E;
 
-    --_sidebar-bg:           #221F1D;
+    --_sidebar-bg:           #13151A;
     --_sidebar-shadow-light: rgba(255, 255, 255, 0.04);
     --_sidebar-shadow-dark:  rgba(0, 0, 0, 0.5);
 
@@ -2706,10 +2706,10 @@
     /* WARMES GLAS (Dark-Kur 2026-08-17): rgba(44,44,46) war iOS-Neutralgrau -
      * die Tab-Bar stand als kuehle Scheibe auf der warmen Buehne. Jetzt die
      * Glas-Fassung der eigenen Surface (#2D2A27-Basis), gleiche Deckung. */
-    --_glass-bg-elevated:      rgba(45, 42, 39, 0.88);
+    --_glass-bg-elevated:      rgba(19, 21, 26, 0.96);
     /* Kapsel (a1 im Light-Block): gleiche Toenung wie oben, duenner; der
      * Ton-Filter dunkelt statt aufzuhellen, weil die Zeichen hier hell sind. */
-    --_glass-bg-capsule:       rgba(45, 42, 39, 0.50);
+    --_glass-bg-capsule:       rgba(19, 21, 26, 0.78);
     --_glass-capsule-tone:     contrast(0.65) brightness(0.4);
     --_glass-sheen-capsule:    rgba(255, 255, 255, 0.07);
     --_glass-capsule-rim-top:  0.18;
@@ -2796,7 +2796,7 @@
     --_seg-active-ring:    #818C9E;
 
     /* Sidebar */
-    --_sidebar-bg:           #221F1D;
+    --_sidebar-bg:           #13151A;
     --_sidebar-shadow-light: rgba(255, 255, 255, 0.04);
     --_sidebar-shadow-dark:  rgba(0, 0, 0, 0.5);
 
@@ -2946,9 +2946,9 @@
     --_shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
 
     /* Glass — warm statt iOS-Neutralgrau (Media-Block oben) */
-    --_glass-bg-elevated:     rgba(45, 42, 39, 0.88);
+    --_glass-bg-elevated:     rgba(19, 21, 26, 0.96);
     /* Kapsel - Zwilling des prefers-color-scheme-Blocks. */
-    --_glass-bg-capsule:      rgba(45, 42, 39, 0.50);
+    --_glass-bg-capsule:      rgba(19, 21, 26, 0.78);
     --_glass-capsule-tone:    contrast(0.65) brightness(0.4);
     --_glass-sheen-capsule:   rgba(255, 255, 255, 0.07);
     --_glass-capsule-rim-top:  0.18;
@@ -3066,4 +3066,11 @@
 :root[data-theme="dark"][data-vebdash-palette="graphite"] {--_neutral-100:#141414;--_neutral-150:#202020;--_neutral-200:#2B2B2B;--_color-surface:#202020;--_color-surface-3:#2B2B2B;--_color-surface-work:#202020;--_color-surface-raised:#2B2B2B;--_color-surface-elevated:#2B2B2B;--_color-surface-hover:#2B2B2B;--_color-surface-elevated-hover:#383838;--color-border:#383838;--color-border-subtle:#383838;--_color-accent:#E4E4E7;--_color-accent-hover:#FAFAFA;--_color-accent-secondary:#FAFAFA;--_color-accent-light:#363636;--_color-accent-subtle:#363636;--_color-field-bg:#2B2B2B;--_color-surface-glass:color-mix(in srgb, #202020 92%, transparent);--_glass-bg-card-hover:color-mix(in srgb, #2B2B2B 94%, transparent);}
 :root[data-theme="dark"][data-vebdash-palette="emerald"] {--_neutral-100:#0C1512;--_neutral-150:#16231E;--_neutral-200:#20332B;--_color-surface:#16231E;--_color-surface-3:#20332B;--_color-surface-work:#16231E;--_color-surface-raised:#20332B;--_color-surface-elevated:#20332B;--_color-surface-hover:#20332B;--_color-surface-elevated-hover:#34483E;--color-border:#34483E;--color-border-subtle:#34483E;--_color-accent:#54D9A5;--_color-accent-hover:#8DEBC7;--_color-accent-secondary:#8DEBC7;--_color-accent-light:#1B3A2D;--_color-accent-subtle:#1B3A2D;--_color-field-bg:#20332B;--_color-surface-glass:color-mix(in srgb, #16231E 92%, transparent);--_glass-bg-card-hover:color-mix(in srgb, #20332B 94%, transparent);}
 :root[data-theme="light"][data-vebdash-palette="arctic"] {--_color-accent:#4F46E5;--_color-accent-hover:#4338CA;--_color-accent-secondary:#6366F1;--_color-accent-light:#EEF2FF;--_color-accent-subtle:#E0E7FF;}
+}
+
+/* Round 2: shell material follows the selected palette, not the legacy warm glass. */
+@media screen {
+  :root { --_glass-bg-elevated: color-mix(in srgb, var(--color-surface) 96%, var(--color-bg)); --_glass-bg-capsule: color-mix(in srgb, var(--color-surface) 85%, transparent); --_glass-border: var(--color-border-subtle); --_sidebar-bg: color-mix(in srgb, var(--color-bg) 55%, var(--color-surface)); }
+  :root[data-theme="dark"] { --_glass-bg-elevated: color-mix(in srgb, var(--color-bg) 45%, var(--color-surface)); --_glass-bg-capsule: color-mix(in srgb, var(--color-surface) 85%, transparent); --_glass-border: var(--color-border-subtle); --_sidebar-bg: var(--_glass-bg-elevated); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --_glass-bg-elevated: color-mix(in srgb, var(--color-bg) 45%, var(--color-surface)); --_glass-bg-capsule: color-mix(in srgb, var(--color-surface) 85%, transparent); --_glass-border: var(--color-border-subtle); --_sidebar-bg: var(--_glass-bg-elevated); } }
 }

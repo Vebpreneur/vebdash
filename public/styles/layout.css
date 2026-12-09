@@ -12584,3 +12584,14 @@ p.field-hint--warn svg {
 .vebdash-palette-picker button[aria-pressed="true"] {border-color:var(--color-accent);background:var(--color-accent-light);}
 .vebdash-palette-picker button:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px;}
 .vebdash-palette-picker i {width:12px;height:12px;border-radius:50%;background:var(--swatch);}
+
+/* Round 2: flatter navigation and consistent palette selector. */
+@media (min-width:1024px) {
+  .nav-sidebar { --radius-glass-card: 16px; }
+  .nav-sidebar__indicator { background: color-mix(in srgb, var(--color-accent) 15%, var(--sidebar-bg)); border-color: color-mix(in srgb, var(--color-accent) 28%, transparent); box-shadow: none; }
+  .nav-sidebar__brand-name { letter-spacing: -0.025em; }
+}
+.vebdash-palette-picker { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; }
+.vebdash-palette-picker button { min-height:44px; justify-content:flex-start; border-radius:12px; transition:background-color var(--duration-sm),border-color var(--duration-sm); }
+.vebdash-palette-picker button:hover { background:var(--color-surface-hover); }
+.vebdash-palette-picker button[aria-pressed="true"] { border-color:var(--color-accent); background:var(--color-surface); box-shadow:inset 0 0 0 1px var(--color-accent); }

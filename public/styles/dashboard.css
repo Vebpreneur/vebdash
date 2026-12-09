@@ -561,9 +561,9 @@
    * subtiler Schatten. Der transparente Rahmen bleibt als Träger für
    * .widget--error (Danger-Tint) bestehen. */
   background-color: var(--color-surface);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border-subtle);
   overflow: hidden;
   display: flex;
   flex-direction: column;

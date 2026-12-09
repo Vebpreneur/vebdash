@@ -151,7 +151,7 @@
    * Kante. Der Schatten samt Lichtkante steht in Abschnitt 41 - dort gewann
    * er ohnehin, und hier stand er ein zweites Mal. */
   .nav-sidebar {
-    background: var(--glass-bg-elevated);
+    background: var(--sidebar-bg);
     border-color: var(--glass-border);
   }
 
@@ -1081,10 +1081,7 @@ textarea.form-input {
    * color-mix-Formel mit eigener Staerke (0.22) fuer eine Leiste, die bis an die
    * Fensterkante reichte und oben gar keine sichtbare Kante hatte. */
   .nav-sidebar {
-    box-shadow:
-      var(--glass-inset-elevated),
-      var(--glass-inset-bottom-lift),
-      var(--glass-shadow-md);
+    box-shadow: var(--shadow-sm);
   }
 }
 } /* @layer legacy */

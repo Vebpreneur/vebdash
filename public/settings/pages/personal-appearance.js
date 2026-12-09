@@ -946,9 +946,10 @@ function bindEvents(container, user) {
     const palette = button.dataset.palette;
     safeStorageSet('vebdash-palette', palette);
     document.documentElement.dataset.vebdashPalette = palette;
-    applyTheme(palette === 'arctic' ? 'light' : 'dark');
     container.querySelectorAll('[data-palette]').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
-    themeToggle?.querySelector(`[data-tab-id="${palette === 'arctic' ? 'light' : 'dark'}"]`)?.click();
+    const mode = palette === 'arctic' ? 'light' : 'dark';
+    if (currentTheme() !== mode) themeToggle?.querySelector(`[data-tab-id="${mode}"]`)?.click();
+    else applyTheme(mode);
   }));
   wireTablist(themeToggle, {
     activeId: currentTheme(),
