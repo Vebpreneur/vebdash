@@ -1072,3 +1072,7 @@
   color: var(--color-warning-ink);
 }
 } /* @layer legacy */
+
+/* Onyx 3: Geist-inspired fine polish; preserve module colors and layout. */
+@media screen { :root[data-vebdash-palette="onyx"][data-theme="dark"] .list-row__name {font-weight:500;} :root[data-vebdash-palette="onyx"][data-theme="dark"] .list-row__end {font-variant-numeric:tabular-nums;} }
+@media screen and (prefers-color-scheme:dark) { :root[data-vebdash-palette="onyx"]:not([data-theme]) .list-row__name {font-weight:500;} :root[data-vebdash-palette="onyx"]:not([data-theme]) .list-row__end {font-variant-numeric:tabular-nums;} }

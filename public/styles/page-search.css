@@ -248,3 +248,7 @@
   }
 }
 } /* @layer legacy */
+
+/* Onyx 3: Geist-inspired fine polish; preserve module colors and layout. */
+@media screen { :root[data-vebdash-palette="onyx"][data-theme="dark"] .page-search__input {background:var(--color-surface);border:1px solid var(--color-border);border-radius:6px;} }
+@media screen and (prefers-color-scheme:dark) { :root[data-vebdash-palette="onyx"]:not([data-theme]) .page-search__input {background:var(--color-surface);border:1px solid var(--color-border);border-radius:6px;} }
