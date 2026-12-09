@@ -3074,3 +3074,10 @@
   :root[data-theme="dark"] { --_glass-bg-elevated: color-mix(in srgb, var(--color-bg) 45%, var(--color-surface)); --_glass-bg-capsule: color-mix(in srgb, var(--color-surface) 85%, transparent); --_glass-border: var(--color-border-subtle); --_sidebar-bg: var(--_glass-bg-elevated); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --_glass-bg-elevated: color-mix(in srgb, var(--color-bg) 45%, var(--color-surface)); --_glass-bg-capsule: color-mix(in srgb, var(--color-surface) 85%, transparent); --_glass-border: var(--color-border-subtle); --_sidebar-bg: var(--_glass-bg-elevated); } }
 }
+
+/* Vebdash round 3: semantic control tokens follow the active palette. */
+@media screen {
+  :root { --_family-overview: var(--color-accent); --tracking-tight: -0.025em; --vebdash-control-radius: 10px; --vebdash-panel-radius: 16px; }
+  :root[data-theme="dark"] { --_family-overview: var(--color-accent); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --_family-overview: var(--color-accent); } }
+}

@@ -12595,3 +12595,15 @@ p.field-hint--warn svg {
 .vebdash-palette-picker button { min-height:44px; justify-content:flex-start; border-radius:12px; transition:background-color var(--duration-sm),border-color var(--duration-sm); }
 .vebdash-palette-picker button:hover { background:var(--color-surface-hover); }
 .vebdash-palette-picker button[aria-pressed="true"] { border-color:var(--color-accent); background:var(--color-surface); box-shadow:inset 0 0 0 1px var(--color-accent); }
+
+/* Vebdash round 3: shared controls, without altering geometry or touch targets. */
+.btn:not(.btn--icon) { border-radius: var(--vebdash-control-radius, 10px); }
+.btn--primary { box-shadow: none; }
+.btn--secondary { border-width: 1px; color: var(--color-text-primary); }
+.form-input { border-radius: var(--vebdash-control-radius, 10px); }
+.form-input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+@media (hover:hover) { .btn--primary:hover { box-shadow: none; } .form-input:not(:disabled):not([readonly]):hover { border-color: var(--color-border-strong); } .form-input:focus:hover { border-color:var(--color-accent); } }
+@media (min-width:640px) { .modal-panel { border-radius: var(--vebdash-panel-radius, 16px); outline:1px solid var(--color-border-subtle); } }
+.modal-panel__title { letter-spacing:var(--tracking-tight); }
+.modal-panel__footer { background:var(--color-surface); }
+@media (forced-colors:active) { .form-input:focus { outline:2px solid Highlight; } }

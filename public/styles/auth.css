@@ -386,3 +386,9 @@
   visibility: hidden;
 }
 } /* @layer legacy */
+
+/* Vebdash round 3: calm, opaque sign-in surface. */
+.auth-page { background-color:var(--color-surface); border-radius:var(--vebdash-panel-radius,16px); outline:1px solid var(--color-border-subtle); box-shadow:var(--shadow-md); }
+.auth-hero__title { letter-spacing:-0.035em; }
+.auth-hero__mark { box-shadow:var(--shadow-sm); }
+.auth-form__submit { border-radius:var(--vebdash-control-radius,10px); }
