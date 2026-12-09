@@ -135,3 +135,5 @@
     document.documentElement.setAttribute('data-screensaver-idle', String(Number(idle)));
   } catch (e) { /* Storage nicht verfuegbar → Standardwert */ }
 })();
+
+try { document.documentElement.dataset.vebdashPalette = localStorage.getItem("vebdash-palette") || "obsidian"; } catch { /* device storage unavailable */ }

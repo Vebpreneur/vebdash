@@ -120,7 +120,7 @@ import { createStaticAssets } from './utils/static-assets.js';
 
 const log     = createLogger('Server');
 const logSync = createLogger('Sync');
-const logYuvomi = createLogger('Yuvomi');
+const logYuvomi = createLogger('Vebdash');
 
 const { version: APP_VERSION } = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf-8')
@@ -138,7 +138,7 @@ const getServiceWorkerResponse = FRONTEND.serviceWorker
 // Das prüft die Build-Revision schon beim Start und liefert nach einem neuen
 // Build dennoch die neue Datei ohne manuellen Neustart.
 getServiceWorkerResponse?.();
-const DEFAULT_APP_NAME = 'Yuvomi';
+const DEFAULT_APP_NAME = 'Vebdash';
 
 // Der Vertrag fuer native Clients, als eine Zahl, die jeder vor der Anmeldung
 // lesen darf. Sie steigt nur, wenn ein Client ohne die Aenderung nicht mehr
@@ -431,7 +431,7 @@ function buildVersionPayload(includeVersion = false) {
   let setupRequired = false;
   try {
     const row = db.get().prepare('SELECT value FROM sync_config WHERE key = ?').get('app_name');
-    if (row?.value) appName = row.value;
+    if (row?.value && row.value !== 'Yuvomi') appName = row.value;
   } catch {
     // fall back to default
   }
@@ -503,7 +503,7 @@ app.get('/manifest.webmanifest', apiLimiter, (req, res) => {
   let appName = DEFAULT_APP_NAME;
   try {
     const row = db.get().prepare('SELECT value FROM sync_config WHERE key = ?').get('app_name');
-    if (row?.value) appName = row.value;
+    if (row?.value && row.value !== 'Yuvomi') appName = row.value;
   } catch {
     // fall back to default
   }
@@ -511,7 +511,7 @@ app.get('/manifest.webmanifest', apiLimiter, (req, res) => {
   res.type('application/manifest+json');
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.json({
-    name: `${appName} Familienplaner`,
+    name: `${appName}`,
     short_name: appName,
     description: 'Selbstgehostet: dein Zuhause an einem Ort - allein, zu zweit oder als Familie',
     id: '/',

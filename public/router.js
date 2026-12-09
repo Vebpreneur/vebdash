@@ -294,7 +294,7 @@ function updateThemeColorForRoute(route) {
     setThemeColor(route.thirdPartyModule.accent, route.thirdPartyModule.accent);
     return;
   }
-  setThemeColor('#F5F3ED', '#191816');
+  setThemeColor('#F5F7FA', '#0C0D10');
 }
 
 // --------------------------------------------------------
@@ -771,7 +771,7 @@ const MOBILE_FAVORITE_COUNT = 3;
 // Modul-Blaettern, und die erste, die eine neue Regel (kein Kopf ueber nur
 // einem Eintrag, R19) nicht mitbekommen haette.
 
-const DEFAULT_APP_NAME = 'Yuvomi';
+const DEFAULT_APP_NAME = 'Vebdash';
 const APP_NAME_STORAGE_KEY = 'yuvomi-app-name';
 const APP_VERSION_STORAGE_KEY = 'yuvomi-app-version';
 
@@ -800,7 +800,8 @@ function moduleSectionOf(path) {
 }
 
 function getAppName() {
-  return localStorage.getItem(APP_NAME_STORAGE_KEY) || DEFAULT_APP_NAME;
+  const name = localStorage.getItem(APP_NAME_STORAGE_KEY);
+  return !name || name === 'Yuvomi' ? DEFAULT_APP_NAME : name;
 }
 
 function getAppVersion() {
@@ -808,7 +809,8 @@ function getAppVersion() {
 }
 
 function setAppName(name) {
-  const next = String(name || '').trim();
+  const raw = String(name || '').trim();
+  const next = raw === 'Yuvomi' ? DEFAULT_APP_NAME : raw;
   if (next) {
     localStorage.setItem(APP_NAME_STORAGE_KEY, next);
   } else {

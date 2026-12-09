@@ -494,6 +494,9 @@ function renderPage(container, preferences, isAdmin) {
           </div>
         </div>
       </div>
+      <div class="vebdash-palette-picker" role="group" aria-label="Vebdash themes">
+        ${[['obsidian','Obsidian','#A78BFA'],['midnight','Midnight','#79B5FF'],['graphite','Graphite','#A1A1AA'],['emerald','Emerald','#54D9A5'],['arctic','Arctic','#6366F1']].map(([id,label,color]) => `<button type="button" data-palette="${id}" aria-pressed="${safeStorageGet('vebdash-palette','obsidian') === id}"><i style="--swatch:${color}" aria-hidden="true"></i>${label}</button>`).join('')}
+      </div>
     </section>
 
     <section class="settings-section">
@@ -939,6 +942,14 @@ function bindEvents(container, user) {
   // Geteilte gleitende Kapsel (Re-Critique 2026-09-27, D8).
   const themeToggle = container.querySelector('#theme-toggle');
   if (themeToggle) attachSegmentIndicator(themeToggle);
+  container.querySelectorAll('[data-palette]').forEach(button => button.addEventListener('click', () => {
+    const palette = button.dataset.palette;
+    safeStorageSet('vebdash-palette', palette);
+    document.documentElement.dataset.vebdashPalette = palette;
+    applyTheme(palette === 'arctic' ? 'light' : 'dark');
+    container.querySelectorAll('[data-palette]').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+    themeToggle?.querySelector(`[data-tab-id="${palette === 'arctic' ? 'light' : 'dark'}"]`)?.click();
+  }));
   wireTablist(themeToggle, {
     activeId: currentTheme(),
     activeClass: 'is-active',

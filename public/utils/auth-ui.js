@@ -19,13 +19,14 @@
 import { esc } from '/utils/html.js';
 import { brandMarkSvg } from '/utils/brand-mark.js';
 
-const DEFAULT_APP_NAME = 'Yuvomi';
+const DEFAULT_APP_NAME = 'Vebdash';
 const APP_NAME_STORAGE_KEY = 'yuvomi-app-name';
 
 /** Der Name, unter dem dieser Haushalt die App fuehrt (zuletzt vom Server gemeldet). */
 export function getStoredAppName() {
   try {
-    return localStorage.getItem(APP_NAME_STORAGE_KEY) || DEFAULT_APP_NAME;
+    const name = localStorage.getItem(APP_NAME_STORAGE_KEY);
+    return !name || name === 'Yuvomi' ? DEFAULT_APP_NAME : name;
   } catch {
     return DEFAULT_APP_NAME;
   }
@@ -48,7 +49,7 @@ export function authHeroHtml({ appName = getStoredAppName(), tagline = '', headi
   return `
       <div class="auth-hero${heading ? '' : ' auth-hero--compact'}">
         <span class="auth-hero__mark" aria-hidden="true">${brandMarkSvg()}</span>
-        <${tag} class="auth-hero__title">${esc(appName)}</${tag}>
+        <${tag} class="auth-hero__title">${esc(appName === 'Yuvomi' ? DEFAULT_APP_NAME : appName)}</${tag}>
         ${tagline ? `<p class="auth-hero__tagline">${esc(tagline)}</p>` : ''}
       </div>`;
 }

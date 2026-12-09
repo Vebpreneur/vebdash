@@ -1,14 +1,14 @@
 {
-  "name": "Yuvomi Familienplaner",
-  "short_name": "Yuvomi",
+  "name": "Vebdash",
+  "short_name": "Vebdash",
   "description": "Selbstgehostet: dein Zuhause an einem Ort - allein, zu zweit oder als Familie",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "theme_color": "#F5F3ED",
-  "background_color": "#F5F3ED",
+  "theme_color": "#F5F7FA",
+  "background_color": "#F5F7FA",
   "lang": "de-DE",
   "categories": ["productivity", "lifestyle"],
   "icons": [
