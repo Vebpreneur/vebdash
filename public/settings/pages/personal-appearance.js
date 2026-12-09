@@ -495,7 +495,7 @@ function renderPage(container, preferences, isAdmin) {
         </div>
       </div>
       <div class="vebdash-palette-picker" role="group" aria-label="Vebdash themes">
-        ${[['obsidian','Obsidian','#A78BFA'],['midnight','Midnight','#79B5FF'],['graphite','Graphite','#A1A1AA'],['emerald','Emerald','#54D9A5'],['arctic','Arctic','#6366F1']].map(([id,label,color]) => `<button type="button" data-palette="${id}" aria-pressed="${safeStorageGet('vebdash-palette','obsidian') === id}"><i style="--swatch:${color}" aria-hidden="true"></i>${label}</button>`).join('')}
+        ${[['onyx','Onyx','#EDEDED'],['obsidian','Obsidian','#A78BFA'],['midnight','Midnight','#79B5FF'],['graphite','Graphite','#A1A1AA'],['emerald','Emerald','#54D9A5'],['arctic','Arctic','#6366F1']].map(([id,label,color]) => `<button type="button" data-palette="${id}" aria-pressed="${safeStorageGet('vebdash-palette','onyx') === id}"><i style="--swatch:${color}" aria-hidden="true"></i>${label}</button>`).join('')}
       </div>
     </section>
 

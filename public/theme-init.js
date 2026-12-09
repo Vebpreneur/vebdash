@@ -136,4 +136,4 @@
   } catch (e) { /* Storage nicht verfuegbar → Standardwert */ }
 })();
 
-try { document.documentElement.dataset.vebdashPalette = localStorage.getItem("vebdash-palette") || "obsidian"; } catch { /* device storage unavailable */ }
+try { document.documentElement.dataset.vebdashPalette = localStorage.getItem("vebdash-palette") || "onyx"; } catch { /* device storage unavailable */ }

@@ -31,11 +31,11 @@ const CIRCLES = `<g fill="#fff" fill-opacity="1">
 /** Gemeinsame Gradient-Defs: Marken-Violett + dezenter Top-Sheen (Glas-Charakter) */
 const DEFS = `<defs>
     <linearGradient id="bg" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#6c3aed"/>
+      <stop offset="0%" stop-color="#151515"/>
+      <stop offset="100%" stop-color="#151515"/>
     </linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
       <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>`;

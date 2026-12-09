@@ -12607,3 +12607,13 @@ p.field-hint--warn svg {
 .modal-panel__title { letter-spacing:var(--tracking-tight); }
 .modal-panel__footer { background:var(--color-surface); }
 @media (forced-colors:active) { .form-input:focus { outline:2px solid Highlight; } }
+
+/* Onyx: neutral navigation, retain semantic colors and accessibility. */
+@media screen {
+:root[data-vebdash-palette="onyx"] .nav-sidebar__indicator {background:var(--color-surface-raised);border-color:var(--color-border);box-shadow:none;backdrop-filter:none;}
+:root[data-vebdash-palette="onyx"] .nav-sidebar .nav-item[aria-current="page"] .nav-item__label {color:var(--color-text-primary);}
+:root[data-vebdash-palette="onyx"] .nav-sidebar .nav-item__icon-well {background:transparent;box-shadow:none;}
+:root[data-vebdash-palette="onyx"] .nav-sidebar .nav-item[aria-current="page"] .nav-item__icon {color:var(--color-accent);}
+:root[data-vebdash-palette="onyx"] .nav-sidebar .nav-item__label {font-weight:500;}
+:root[data-vebdash-palette="onyx"] .nav-sidebar__logomark {outline:1px solid var(--color-border);border-radius:8px;}
+}
