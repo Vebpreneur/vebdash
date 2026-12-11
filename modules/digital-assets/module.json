@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 1,
+  "id": "digital-assets",
+  "name": "Digital Assets",
+  "version": "1.0.0",
+  "description": "Local inventory of websites, apps, domains and infrastructure.",
+  "entry": "index.js",
+  "style": "style.css",
+  "icon": "globe",
+  "accent": "#60A5FA",
+  "menu": {
+    "show": true,
+    "label": "Digital Assets",
+    "labelKey": "menu",
+    "icon": "globe",
+    "order": 92
+  },
+  "page": {
+    "composition": "data",
+    "width": "content",
+    "navigation": "standard",
+    "responsive": "standard"
+  },
+  "i18n": {
+    "defaultLocale": "sv"
+  },
+  "capabilities": {
+    "permissions": {
+      "module": {
+        "label": "Digital Assets",
+        "labelKey": "menu",
+        "icon": "globe"
+      },
+      "widgets": [
+        {
+          "id": "inventory",
+          "label": "Inventory"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "id": "inventory",
+        "entry": "widgets/inventory.js",
+        "label": "Inventory",
+        "labelKey": "widgets.inventory",
+        "icon": "globe",
+        "defaultSize": "2x2",
+        "defaultVisible": false
+      }
+    ]
+  }
+}

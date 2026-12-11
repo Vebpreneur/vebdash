@@ -1,0 +1,60 @@
+{
+  "manifestVersion": 1,
+  "id": "quick-launch",
+  "name": "Quick Launch",
+  "version": "1.0.2",
+  "description": "Device-local project and service shortcuts. No external API or credentials required.",
+  "entry": "index.js",
+  "style": "style.css",
+  "icon": "rocket",
+  "accent": "#60A5FA",
+  "menu": {
+    "show": true,
+    "label": "Quick Launch",
+    "labelKey": "menu",
+    "icon": "rocket",
+    "order": 90
+  },
+  "page": {
+    "composition": "data",
+    "width": "content",
+    "navigation": "standard",
+    "responsive": "standard"
+  },
+  "i18n": {
+    "defaultLocale": "sv"
+  },
+  "capabilities": {
+    "permissions": {
+      "module": {
+        "label": "Quick Launch",
+        "labelKey": "menu",
+        "icon": "rocket"
+      },
+      "widgets": [
+        {
+          "id": "favorites",
+          "label": "Favoriter"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "id": "favorites",
+        "entry": "widgets/favorites.js",
+        "label": "Favoriter",
+        "labelKey": "widgets.favorites",
+        "icon": "rocket",
+        "defaultSize": "2x2",
+        "defaultVisible": false,
+        "optionsSchema": {
+          "limit": {
+            "type": "number",
+            "title": "Antal l\u00e4nkar",
+            "default": 6
+          }
+        }
+      }
+    ]
+  }
+}

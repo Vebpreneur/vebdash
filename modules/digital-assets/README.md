@@ -1,0 +1,1 @@
+Install through the native ZIP installer and activate. Local browser storage, per user ID, not encrypted or synchronized. Project names and renewal dates are manual. JSON import merges by ID. No live monitoring or background notifications.

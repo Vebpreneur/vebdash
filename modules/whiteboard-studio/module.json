@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 1,
+  "id": "whiteboard-studio",
+  "name": "Whiteboard Studio",
+  "version": "2.2.1",
+  "description": "Interactive personal & business visual workspace with Design and Interactive Modes, persistent Smart Objects & Rich Documents, 21 Live Workspace Widgets, Connected Smart Objects, Personal Widget Builder, Research/Business/Mindmap Studios, Split View, Global Content Search, AI Interchange v2.2, 250 templates, 110 business components, 479 locally bundled brand icons, and browser-local IndexedDB persistence.",
+  "author": "Whiteboard Studio",
+  "license": "MIT",
+  "entry": "index.v221.js",
+  "style": "style.v221.css",
+  "icon": "pen-tool",
+  "accent": "#171717",
+  "menu": {
+    "show": true,
+    "label": "Whiteboard Studio",
+    "icon": "pen-tool",
+    "order": 60
+  },
+  "page": {
+    "composition": "full",
+    "width": "full",
+    "scroll": false
+  },
+  "settings": {
+    "entry": "settings.v221.js",
+    "label": "Whiteboard Studio",
+    "sections": [
+      "mine"
+    ]
+  },
+  "locales": {
+    "default": "en",
+    "supported": [
+      "en",
+      "sv"
+    ],
+    "path": "locales"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 1,
+  "id": "revenue-studio",
+  "name": "Revenue Studio",
+  "version": "1.2.0",
+  "description": "Universal commercial component and monetization studio with Canva/Framer visual editing, 1,760+ local icons & brand logos, and 334 templates across 20 design collections.",
+  "entry": "index.v1.2.0.js",
+  "style": "style.v1.2.0.css",
+  "icon": "chart-no-axes-combined",
+  "accent": "#22C55E",
+  "menu": {
+    "show": true,
+    "label": "Revenue Studio",
+    "labelKey": "menu",
+    "icon": "chart-no-axes-combined",
+    "order": 120
+  },
+  "page": {
+    "composition": "full",
+    "width": "wide",
+    "navigation": "standard",
+    "responsive": "standard"
+  },
+  "settings": {
+    "entry": "settings.v1.2.0.js",
+    "sections": ["mine"],
+    "labelKey": "settings.title"
+  },
+  "i18n": {
+    "defaultLocale": "sv"
+  },
+  "capabilities": {
+    "permissions": {
+      "module": {
+        "label": "Revenue Studio",
+        "icon": "chart-no-axes-combined"
+      }
+    }
+  }
+}

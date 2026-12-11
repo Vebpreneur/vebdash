@@ -139,3 +139,16 @@ docs/github-pages/
 
 # tsc --build legt je Projekt eine Build-Info an (scripts/check-tsc-baseline.ts)
 *.tsbuildinfo
+
+# Vebdash native modules
+!modules/digital-assets/
+!modules/project-center/
+!modules/quick-launch/
+!modules/revenue-studio/
+!modules/services-accounts/
+!modules/whiteboard-studio/
+
+# Runtime and private files
+*.db.lock
+.env.*
+!.env.example

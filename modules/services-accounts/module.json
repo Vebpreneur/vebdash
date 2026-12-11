@@ -1,0 +1,71 @@
+{
+  "manifestVersion": 1,
+  "id": "services-accounts",
+  "name": "Services & Accounts",
+  "version": "1.0.0",
+  "description": "Manage digital services, accounts, subscriptions and benefits.",
+  "entry": "index.js",
+  "style": "style.css",
+  "icon": "layers",
+  "accent": "#60A5FA",
+  "menu": {
+    "show": true,
+    "label": "Services & Accounts",
+    "labelKey": "menu",
+    "icon": "layers",
+    "order": 110
+  },
+  "page": {
+    "composition": "data",
+    "width": "wide",
+    "navigation": "standard",
+    "responsive": "standard"
+  },
+  "settings": {
+    "entry": "settings.js",
+    "sections": ["mine"],
+    "labelKey": "settings.title"
+  },
+  "i18n": {
+    "defaultLocale": "sv"
+  },
+  "capabilities": {
+    "permissions": {
+      "module": {
+        "label": "Services & Accounts",
+        "icon": "layers"
+      },
+      "widgets": [
+        {"id": "favorites", "label": "Favorite Services"},
+        {"id": "renewals", "label": "Upcoming Renewals"},
+        {"id": "costs", "label": "Subscription Costs"}
+      ]
+    },
+    "widgets": [
+      {
+        "id": "favorites",
+        "entry": "widgets/favorites.js",
+        "label": "Favorite Services",
+        "icon": "star",
+        "defaultSize": "2x2",
+        "defaultVisible": false
+      },
+      {
+        "id": "renewals",
+        "entry": "widgets/renewals.js",
+        "label": "Upcoming Renewals",
+        "icon": "calendar",
+        "defaultSize": "2x2",
+        "defaultVisible": false
+      },
+      {
+        "id": "costs",
+        "entry": "widgets/costs.js",
+        "label": "Subscription Costs",
+        "icon": "wallet",
+        "defaultSize": "2x2",
+        "defaultVisible": false
+      }
+    ]
+  }
+}

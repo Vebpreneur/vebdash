@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 1,
+  "id": "project-center",
+  "name": "Project Center",
+  "version": "1.0.1",
+  "description": "Device-local project portfolio with status, priorities and related links.",
+  "entry": "index.js",
+  "style": "style.css",
+  "icon": "folder",
+  "accent": "#60A5FA",
+  "menu": {
+    "show": true,
+    "label": "Projects",
+    "labelKey": "menu",
+    "icon": "folder",
+    "order": 91
+  },
+  "page": {
+    "composition": "data",
+    "width": "content",
+    "navigation": "standard",
+    "responsive": "standard"
+  },
+  "i18n": {
+    "defaultLocale": "sv"
+  },
+  "capabilities": {
+    "permissions": {
+      "module": {
+        "label": "Projects",
+        "labelKey": "menu",
+        "icon": "folder"
+      },
+      "widgets": [
+        {
+          "id": "portfolio",
+          "label": "Projects"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "id": "portfolio",
+        "entry": "widgets/portfolio.js",
+        "label": "Projects",
+        "labelKey": "widgets.portfolio",
+        "icon": "folder",
+        "defaultSize": "2x2",
+        "defaultVisible": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+export const types=['website','webapp','domain','repository','database','api','other'];
+export const states=['active','building','paused','archived'];
+const str=(v,n=250)=>String(v??'').trim().slice(0,n);
+export function normalize(x){if(!x||!str(x.name,150))throw Error('Name');let url='';if(x.url){const u=new URL(x.url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error('URL');url=u.href;}const renewal=str(x.renewal,10);if(renewal&&(!/^\d{4}-\d{2}-\d{2}$/.test(renewal)||!Number.isFinite(Date.parse(renewal))||new Date(renewal).toISOString().slice(0,10)!==renewal))throw Error('Date');return {id:typeof x.id==='string'&&/^[a-zA-Z0-9-]{1,100}$/.test(x.id)?x.id:crypto.randomUUID(),name:str(x.name,150),type:types.includes(x.type)?x.type:'other',status:states.includes(x.status)?x.status:'active',url,project:str(x.project),provider:str(x.provider),renewal,notes:str(x.notes,4000)};}
+function key(user){if(user?.id==null)throw Error('Identity');return 'vebdash.digital-assets.v1.'+user.id;}
+export function read(user){const raw=localStorage.getItem(key(user));if(raw===null)return [];const data=JSON.parse(raw);if(!Array.isArray(data)||data.length>1000)throw Error('Storage');return data.map(normalize);}
+export function write(user,data){if(data.length>1000||new Set(data.map(x=>x.id)).size!==data.length)throw Error('Data');localStorage.setItem(key(user),JSON.stringify(data.map(normalize)));}
+export function soon(x){if(!x.renewal||x.status==='archived')return false;const today=new Date();const start=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());return Date.parse(x.renewal)-start<=30*86400000;}
